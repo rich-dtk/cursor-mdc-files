@@ -1,0 +1,26 @@
+---
+alwaysApply: true
+---
+# Deno TypeScript File Cleanup Guide
+
+## Type Definitions
+- Define interfaces and types at the top of the file (after imports); put exported ones at top of this list
+- Use PascalCase for interface and type names
+- Prefer interfaces over types for object shapes
+
+## Function Organization
+- To determine if function is public vs local by seeing if there is an export term; a function is public if it has an export declarative
+- Place pure public functions before classes and main logic; alphabetize them
+- Place pure local functions at the bottom of the file; alphabetize them
+- Use proper JSDoc comments for key public functions
+
+## Class Organization
+- Make sure any abstract class is before any class that inherits from the abstract class
+- Arange classes making the exported ones first and then make the "higher level" classes are above the lower level ones they use
+- Follow the organization patterns outlined in for class methods [organize-file.mdc](mdc:.cursor/rules/organize-file.mdc)
+
+## Code Structure
+- Use consistent naming conventions
+- Do not add section delimiters that are obvious such as for types, classes or interfaces
+- Do not remove commented out code that's not being used
+

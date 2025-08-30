@@ -1,0 +1,4 @@
+alwaysApply: true
+---
+- Whenever calling the deno test or deno run commands, always use the -A option
+- When calling the deno check command, always use the --allow-import option

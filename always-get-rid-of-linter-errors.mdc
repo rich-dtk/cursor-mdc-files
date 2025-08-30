@@ -1,0 +1,4 @@
+---
+alwaysApply: true
+---
+Unless otherwise specified, always get the rid of the linter errors using the deno vsc library server linter

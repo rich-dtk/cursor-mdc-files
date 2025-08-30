@@ -1,0 +1,23 @@
+---
+description: Organizes methods in classes into logical groups with section comments
+globs: ["**/*.ts"]
+alwaysApply: true
+---
+
+When I make a request to organize methods in a class:
+1. Group methods in this order:  
+   - Static methods
+   - Public methods  
+   - Protected methods  
+   - Private methods  
+
+2. Within sections, arrange alphabetically, and exception is that any debug method should go at the end
+
+3. Remove 'public' keyword in from of any class method
+
+4. Add JSDoc to key public methods, but not for methods that are very simple like getters and setters or debug methods
+
+5. Do not add section delimiters indicating that methods below are static
+
+
+

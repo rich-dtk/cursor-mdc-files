@@ -1,0 +1,4 @@
+---
+alwaysApply: true
+---
+Whenever updating a file with .ts extension, always use "unknown" in place of "any"

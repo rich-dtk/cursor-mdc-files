@@ -1,0 +1,161 @@
+---
+alwaysApply: true
+---
+When I ask for api-form document, create a markdown file that uses the markdown below to serve as a template for the content of the documentation. This means using the structure of what is below, not the actual classes, methods, etc
+
+
+## Z3 Analysis API
+
+This API provides incremental analysis capabilities using the Z3 reasoner, allowing rules, components, and queries to be added independently over time, with proper validation of dependencies.
+
+
+## Z3ReasonerInstance public methods
+
+```typescript
+class Z3ReasonerInstance {
+ 
+  async analyze(): Promise<AnalysisResult>;
+  addComponents(components: Component[], opts?: { clearExisting?: boolean }): ResultWithWarnings;
+  addQueries(queries: ModelQueries, opts?: { clearExisting?: boolean }): ResultWithWarnings;
+  addRules(rules: ParsedRuleForZ3[], opts?: { clearExisting?: boolean }): void;
+  getRules(opts?: { filter?: { omitPruned?: boolean } }): ParsedRuleForZ3[];
+  removeRules(uniqueIds: RuleUniqueId[]): ResultWithWarnings;
+  async validate(): Promise<ResultWithWarnings>;
+}
+```
+
+
+### Method Descriptions
+
+#### analyze Method
+
+Evaluates all cached queries against the current facts and rules in the reasoner instance.
+
+```typescript
+async analyze(): Promise<AnalysisResult>
+```
+
+#### addComponents Method
+
+Adds components to the reasoner
+
+```typescript
+addComponents(
+  components: Component[],
+  opts?: { clearExisting?: boolean }
+): ResultWithWarnings
+```
+
+Parameters:
+- `components`: Array of components to add
+- `opts.clearExisting`: If true, clears existing components before adding new ones. If false or omitted, new components are added to the existing set.
+
+Returns a `ResultWithWarnings` containing operation success status and any warnings.
+
+#### addQueries Method
+
+Adds queries to the reasoner instance for later evaluation.
+
+```typescript
+addQueries(
+  queries: ModelQueries,
+  opts?: { clearExisting?: boolean }
+): ResultWithWarnings
+```
+
+Parameters:
+- `queries`: ModelQueries object containing queries to add
+- `opts.clearExisting`: If true, clears existing queries before adding new ones. If false or omitted, new queries are merged with existing queries.
+
+Returns a `ResultWithWarnings` containing operation success status and any warnings.
+
+#### addRules Method
+
+Adds rules to the reasoner instance and marks rules as needing processing.
+
+```typescript
+addRules(
+  rules: ParsedRuleForZ3[],
+  opts?: { clearExisting?: boolean }
+): void
+```
+
+Parameters:
+- `rules`: Array of parsed rules to add
+- `opts.clearExisting`: If true, clears existing rules before adding new ones. If false or omitted, new rules are added to the existing set.
+
+#### getRules Method
+
+Retrieves rules from the rules cache based on filter options.
+
+```typescript
+getRules(opts?: { filter?: { omitPruned?: boolean } }): ParsedRuleForZ3[]
+```
+
+Parameters:
+- `opts.filter.omitPruned`: If true, returns only non-pruned rules
+
+Returns an array of parsed rules matching the filter criteria.
+
+#### removeRules Method
+
+Removes rules from the reasoner instance by their unique IDs.
+
+```typescript
+removeRules(uniqueIds: RuleUniqueId[]): ResultWithWarnings
+```
+
+Parameters:
+- `uniqueIds`: Array of rule unique IDs to remove
+
+Returns a `ResultWithWarnings` containing operation success status and any errors.
+
+#### validate Method
+
+Checks the consistency of the current Z3 solver state.
+
+```typescript
+async validate(): Promise<ResultWithWarnings>
+```
+
+This method verifies if the current set of facts and rules are consistent
+
+
+### Usage Example
+
+```typescript
+// Create a new reasoner instance
+const reasoner = new Z3ReasonerInstance(
+  reasonerConfig,
+  globalModulesCache,
+  new ComponentIdGenerator()
+);
+
+// Add components
+const componentsResult = reasoner.addComponents(initialComponents);
+if (!componentsResult.success) {
+  return componentsResult;
+}
+
+// Add rules
+reasoner.addRules(parsedRules);
+
+// Validate consistency of the current state
+const validationResult = await reasoner.validate();
+
+// Add queries
+const queriesResult = reasoner.addQueries(modelQueries);
+if (!queriesResult.success) {
+  return queriesResult;
+}
+
+// Execute analysis with the current rules, components, and queries
+const analysisResult = await reasoner.analyze();
+
+// Example of using clearExisting to replace all components
+reasoner.addComponents(updatedComponents, { clearExisting: true });
+```
+
+
+
+

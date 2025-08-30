@@ -1,0 +1,40 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+When I make a request to expand the definition of a type or interface,
+I want to put in JSDoc with a direct interface-style representation of the type or interface without inheritance.
+
+As an example, if I asked to expand the definition of 
+```
+export type ParsedRuleForZ3 = ParsedRule<Z3AssertionInfo>;
+```
+I would like something that looks like below, which puts in the inherited properties
+```
+/**
+ * A parsed rule with Z3 assertion information
+ * ```typescript
+ * interface ParsedRuleForZ3 {
+ *   uniqueId: string;
+ *   name: string;
+ *   isEnabled: boolean;
+ *   context: RuleContext;
+ *   assertionInfo?: {
+ *     z3Assertion: z3.Bool;
+ *     z3AssertionId: string;
+ *     z3AssertionType: Z3AssertionType;
+ *     serialized?: string;
+ *   };
+ *   rawText?: string;
+ *   location: RuleLocation;
+ *   logicalRuleBase: {
+ *     ruleExpression: RuleExpression;
+ *     ruleTerms: RuleTerms;
+ *   };
+ *   parsedExpression: ExpressionNode;
+ *   isComputed?: boolean;
+ * }
+ * ```
+ */
+```
